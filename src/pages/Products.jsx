@@ -5,7 +5,7 @@ import userApi from "../api/userApi.js";
 import { useSearchParams } from 'react-router-dom';
 import ProductLoader from "../components/Loader";
  
-import LayoutCss from "../css/newLayoutCopy.module.css";
+import LayoutCss from "../css/layout.module.css";
 
 const sleep = (ms) => new Promise(resolve => setTimeout(resolve, ms));
 
@@ -123,7 +123,7 @@ export default function Product() {
     ]);
 
     return (
-        <div className={LayoutCss.bgfWrapper}>
+        <div className={LayoutCss.productsListLayout}>
             {
                 loading ? (
                     <div className="page-loader">

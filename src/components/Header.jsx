@@ -1,6 +1,6 @@
 import UserMenus from "./UserMenus";
 import ProductSearchWidget from "./ProductSearchWidget";
-import LayoutCss from "../css/newLayoutCopy.module.css"; 
+import LayoutCss from "../css/layout.module.css"; 
 
 export default function Header({fromLayout}) {
   return (

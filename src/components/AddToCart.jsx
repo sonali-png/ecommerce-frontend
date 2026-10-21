@@ -7,7 +7,8 @@ export default function AddToCart({
   productId,
   color,
   selectedVariants,
-  sku
+  sku,
+  priceValue
 }) {
   const dispatch = useDispatch();
   const user = useAuth();
@@ -30,7 +31,8 @@ export default function AddToCart({
       color,
       quantity: 1,
       selectedVariants,
-      sku
+      sku,
+      price:priceValue
     };
     console.log("Add to cart item : ", item)
 

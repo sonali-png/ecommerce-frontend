@@ -42,7 +42,7 @@ export default function useCompleteAuthentication() {
         if (localCart.length > 0) {
             await dispatch(
                 mergeGuestCartServer({
-                    userId: data.user._id,
+                    userId: data.user.id,
                     guestItems: localCart,
                 })
             ).unwrap();
@@ -50,19 +50,20 @@ export default function useCompleteAuthentication() {
             localStorage.removeItem("guest_cart");
         }
 
-        // Merge and synchronize wishlist.
+        //Merge and synchronize wishlist.
         const localWishlist = JSON.parse(
             localStorage.getItem("wishlist") || "[]"
         );
+        if(localWishlist.length > 0) {
+            await mergeWishlist(localWishlist);
 
-        await mergeWishlist(localWishlist);
+            const wishlistResult = await userApi.get("/wishlist");
+            const products = wishlistResult?.data?.products || [];
 
-        const wishlistResult = await userApi.get("/wishlist");
-        const products = wishlistResult?.data?.products || [];
-
-        dispatch(
-            setWishlist(products.map((product) => product._id))
-        );
+            dispatch(
+                setWishlist(products.map((product) => product._id))
+            );
+        }
 
         navigate(from, { replace: true });
     }, [dispatch, from, navigate, setUser]);

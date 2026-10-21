@@ -3,25 +3,25 @@ import React, { useState } from "react";
 import CategorySidebar from "../components/CategorySidebar";
 import { Link } from "react-router-dom";
 
-import LayoutCss from "../css/newLayoutCopy.module.css";
+import LayoutCss from "../css/layout.module.css";
 
 export default function ProductListing({ products, lastProductRef }) {
   const [loaded, setLoaded] = useState(false);
 
   return (
     <>
-      <div className={LayoutCss.container}>
+      <div className={LayoutCss.ProductListingLayout}>
         <section>
-          <div className={LayoutCss.spContainer}>
+          <div className={LayoutCss.bgfProductListContainer}>
             <CategorySidebar />
 
-            <div className={LayoutCss.spContainerRight}>
-              <div className={LayoutCss.spContainerRightContent}>
+            <div className={LayoutCss.rightSection}>
+              <div className={LayoutCss.rightSectionContent}>
 
-                <div className={LayoutCss.spProductListingContainer}>
-                  <div className={LayoutCss.spProductListingWrapper}>
+                <div className={LayoutCss.bgfProductListContainer}>
+                  <div className={LayoutCss.bgfProductListWrapper}>
 
-                    <div className={LayoutCss.spProductList}>
+                    <div className={LayoutCss.bgfProductList}>
                       {products.map((product, index) => {
                         const isLastItem =
                           products.length === index + 1;
@@ -33,7 +33,7 @@ export default function ProductListing({ products, lastProductRef }) {
                         return (
                           <div
                             key={product._id}
-                            className={LayoutCss.spProductBox}
+                            className={LayoutCss.bgfProductBox}
                             ref={isLastItem ? lastProductRef : null}
                           >
                             <div>

@@ -1,23 +1,36 @@
-import { useMemo, useState } from "react";
+import { useMemo, useEffect } from "react";
 import { useSelector, useDispatch } from "react-redux";
 import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
-import { removeFromGuestCart, removeFromUserCartServer, updateGuestQuantity, updateCartQuantityServer } from "../redux/cartSlice";
 import CartStyle from "../css/cart.module.css";
-import LayoutCss from "../css/newLayoutCopy.module.css";
+import LayoutCss from "../css/layout.module.css";
 import useCommonList from "../hooks/useCommonList";
 import { createAttributeMap } from "../utils/attriuteHelper";
+import OrderSummery from "../components/OrderSummery";
 import Error from "../components/Error";
+
+import { 
+  removeFromGuestCart, 
+  removeFromUserCartServer, 
+  updateGuestQuantity, 
+  updateCartQuantityServer,
+  fetchUserCart
+} from "../redux/cartSlice";
 
 export default function Cart() {
   
   const dispatch = useDispatch();
   const { user } = useAuth();
   const navigate = useNavigate();
-  const [showSignIn, setShowSignIn] = useState(false);
   
   // Get items from Redux Store
   const cartItems = useSelector((state) => state.cart.items);
+  
+  useEffect(() => {
+    if (user?.id) {
+        dispatch(fetchUserCart(user.id));
+    }
+  }, [user?.id, dispatch]);
 
   const {
     records: products = [],
@@ -101,8 +114,6 @@ export default function Cart() {
     };
   });
 
-  const totalItemsCount = cartItems.reduce((total, item) => total + item.quantity, 0);
-  const subtotalPrice = cartDisplayItems.reduce((total, item) => total + item.price * item.quantity, 0);
 
   const handleQuantityChange = (
     productId,
@@ -116,24 +127,35 @@ export default function Cart() {
     if (newQuantity < 1 || newQuantity > stock) {
       return;
     }
-
     if (user) {
-      dispatch(
+      const result = dispatch(
         updateCartQuantityServer({
-          userId: user._id,
+          userId: user.id,
           productId,
           quantity: newQuantity,
           color,
         })
       );
+      if (updateCartQuantityServer.fulfilled.match(result)) {
+        localStorage.setItem(
+          "bagify_cart_updated",
+          Date.now().toString()
+        );
+      }
     } else {
-      dispatch(
+      const result = dispatch(
         updateGuestQuantity({
           productId,
           quantity: newQuantity,
           color,
         })
       );
+      if (updateCartQuantityServer.fulfilled.match(result)) {
+        localStorage.setItem(
+          "bagify_cart_updated",
+          Date.now().toString()
+        );
+      }
     }
   };
 
@@ -150,11 +172,11 @@ export default function Cart() {
       navigate("/login");
       return;
     }
-    navigate("/checkout");
+    navigate("/address");
   }
-  if (productsLoading) {
-    return <p>Loading cart products...</p>;
-  }
+  // if (productsLoading) {
+  //   return <p>Loading cart products...</p>;
+  // }
 
   if (productsError) {
     return <p>Unable to load product details.</p>;
@@ -170,190 +192,149 @@ export default function Cart() {
   
 
   return (
-    <div className={LayoutCss.bgfWrapper}>
-      <div className={LayoutCss.container}>
-        <div className={CartStyle.cartContentLayout}>
-            <div className={CartStyle.cartContentWrapper}>
-            {/* Left side: cart items */}
-            <div className={CartStyle.cartItemsList}>
-              <div className={CartStyle.heading}>Product Details</div>
-              {cartDisplayItems.map((item, index) => {
-                const {
-                  product,
-                  variant,
-                  image,
-                  price,
-                  mrp,
-                  stock,
-                  discount,
-                  sku
-                } = item;
+    <div className={CartStyle.cartContentLayout}>
+        <div className={CartStyle.cartContentWrapper}>
+        {/* Left side: cart items */}
+        <div className={CartStyle.cartItemsList}>
+          <div className={CartStyle.heading}>Product Details</div>
+          {cartDisplayItems.map((item, index) => {
+            const {
+              product,
+              variant,
+              image,
+              price,
+              mrp,
+              stock,
+              discount,
+              sku
+            } = item;
 
-                console.log("SKU AT 183 ", sku);
-                const hasselectedVariants = Boolean(variant);
+            console.log("SKU AT 183 ", sku);
+            const hasselectedVariants = Boolean(variant);
 
-                return (
-                  <div
-                    key={`${item.productId}-${item.color ?? ""}-${index}`}
-                    className={CartStyle.cartItemCard}
-                  >
-                    {!product ? (
-                      <div className={CartStyle.itemDetails}>
-                        <p>Product details could not be loaded.</p>
-                      </div>
-                    ) : (
-                      <>
-                        {/* Product image */}
-                        <div className="item-image">
-                          {image && (
-                            <img
-                              src={image}
-                              alt={product.name}
-                              width="60"
-                              height="70"
-                            />
-                          )}
-                        </div>
-
-                        {/* Product information */}
-                        <div className={CartStyle.itemDetails}>
-                          <div className={CartStyle.productTitle}>{product.name}</div>
-                          {hasselectedVariants ? (
-                            <>
-                              <p className="itemPrice"> 
-                                <span className={CartStyle.price}>₹{price} </span>
-                                <span className={`${LayoutCss.strikethrough} ${CartStyle.mrp}`}>₹{mrp} </span>
-                                <span className={LayoutCss.mr5px}></span>
-                                <span className={CartStyle.discount}>{discount} % Off</span>
-                              </p>
-                              {stock === 0 && ( <p>Out of stock</p>)}
-                            </>
-                          ) : (
-                            <p> Please select a valid product variant.</p>
-                          )}
-
-
-                          {/* Selected variant attributes */}
-                          {
-                            item.selectedVariants?.map((attribute, attributeIndex) => {
-                              const attributeId = attribute.attributeId?._id ?? attribute.attributeId;
-                              const attributeName = attribute.attributeId?.name ?? attributeNameMap[String(attributeId)] ?? "Attribute";
-
-                              return (
-                                <p
-                                  key={`${attributeId}-${attributeIndex}`}
-                                >
-                                  {attributeName}: {attribute.value}
-                                </p>
-                              );
-                            })
-                          }
-                          
-                          {/* Quantity controls */}
-                          <div className={CartStyle.itemQuantityControls}>
-                            <button
-                              disabled={!variant || item.quantity <= 1}
-                              onClick={() =>
-                                handleQuantityChange(
-                                  item.productId,
-                                  item.quantity,
-                                  item.color,
-                                  -1,
-                                  stock
-                                )
-                              }
-                            >
-                              -
-                            </button>
-
-                            <span>{item.quantity}</span>
-
-                            <button
-                              disabled={
-                                !variant ||
-                                stock <= 0 ||
-                                item.quantity >= stock
-                              }
-                              onClick={() =>
-                                handleQuantityChange(
-                                  item.productId,
-                                  item.quantity,
-                                  item.color,
-                                  1,
-                                  stock
-                                )
-                              }
-                            >
-                              +
-                            </button>
-                          </div>
-
-                          {/* Subtotal and remove */}
-                          <div className={CartStyle.itemActions}>
-                            <button
-                              className={`${CartStyle.btnRemove} ${LayoutCss.btnTransperant} ${LayoutCss.withNoBorder}`}
-                              onClick={() =>
-                                handleRemoveItem(item.productId, sku)
-                              }
-                            >
-                              X REMOVE
-                            </button>
-                          </div>
-                        </div>
-
-                        
-                      </>
-                    )}
+            return (
+              <div
+                key={`${item.productId}-${item.color ?? ""}-${index}`}
+                className={CartStyle.cartItemCard}
+              >
+                {!product ? (
+                  <div className={CartStyle.itemDetails}>
+                    <p>Product details could not be loaded.</p>
                   </div>
-                );
-              })}
-            </div>
+                ) : (
+                  <>
+                    {/* Product image */}
+                    <div className="item-image">
+                      {image && (
+                        <img
+                          src={image}
+                          alt={product.name}
+                          width="60"
+                          height="70"
+                        />
+                      )}
+                    </div>
 
-            <div className={CartStyle.divider}></div>
-            {/* Right side: order summary */}
-            <div className={CartStyle.cartSummaryCard}>
-              <div className={CartStyle.heading}>Order Summary</div>
+                    {/* Product information */}
+                    <div className={CartStyle.itemDetails}>
+                      <div className={CartStyle.productTitle}>{product.name}</div>
+                      {hasselectedVariants ? (
+                        <>
+                          <p className="itemPrice"> 
+                            <span className={CartStyle.price}>₹{price} </span>
+                            <span className={`${LayoutCss.strikethrough} ${CartStyle.mrp}`}>₹{mrp} </span>
+                            <span className={LayoutCss.mr5px}></span>
+                            <span className={CartStyle.discount}>{discount} % Off</span>
+                          </p>
+                          {stock === 0 && ( <p>Out of stock</p>)}
+                        </>
+                      ) : (
+                        <p> Please select a valid product variant.</p>
+                      )}
 
-              <div className="summary-row">
-                <span>Total Items : </span>
-                <span>{totalItemsCount}</span>
-              </div>
 
-              <div className="summary-row">
-                <span>Total Price : </span>
-                <span>{totalItemsCount}</span>
-              </div>
+                      {/* Selected variant attributes */}
+                      {
+                        item.selectedVariants?.map((attribute, attributeIndex) => {
+                          const attributeId = attribute.attributeId?._id ?? attribute.attributeId;
+                          const attributeName = attribute.attributeId?.name ?? attributeNameMap[String(attributeId)] ?? "Attribute";
 
-              <div className="summary-row total-row">
-                <span>Order Total : </span>
-                <span>
-                  ₹{subtotalPrice.toFixed(2)}
-                </span>
-              </div>
+                          return (
+                            <p
+                              key={`${attributeId}-${attributeIndex}`}
+                            >
+                              {attributeName}: {attribute.value}
+                            </p>
+                          );
+                        })
+                      }
+                      
+                      {/* Quantity controls */}
+                      <div className={CartStyle.itemQuantityControls}>
+                        <button
+                          disabled={!variant || item.quantity <= 1}
+                          onClick={() =>
+                            handleQuantityChange(
+                              item.productId,
+                              item.quantity,
+                              item.color,
+                              -1,
+                              stock
+                            )
+                          }
+                        >
+                          -
+                        </button>
 
-              <button
-                className={CartStyle.btnCheckout}
-                disabled={cartDisplayItems.some(
-                  (item) =>
-                    !item.product ||
-                    !item.variant ||
-                    item.stock < item.quantity
+                        <span>{item.quantity}</span>
+
+                        <button
+                          disabled={
+                            !variant ||
+                            stock <= 0 ||
+                            item.quantity >= stock
+                          }
+                          onClick={() =>
+                            handleQuantityChange(
+                              item.productId,
+                              item.quantity,
+                              item.color,
+                              1,
+                              stock
+                            )
+                          }
+                        >
+                          +
+                        </button>
+                      </div>
+
+                      {/* Subtotal and remove */}
+                      <div className={CartStyle.itemActions}>
+                        <button
+                          className={`${CartStyle.btnRemove} ${LayoutCss.btnTransperant} ${LayoutCss.withNoBorder}`}
+                          onClick={() =>
+                            handleRemoveItem(item.productId, sku)
+                          }
+                        >
+                          X REMOVE
+                        </button>
+                      </div>
+                    </div>
+
+                    
+                  </>
                 )}
-                // Navigate to signup if user not logged in else to checkout
-                onClick={handleLogin}                
-              >
-                Proceed to Pay
-              </button>
-
-              <Link
-                to="/"
-                className="continue-shopping-link"
-              >
-                Continue Shopping
-              </Link>
-            </div>
-          </div>
+              </div>
+            );
+          })}
         </div>
+
+        <div className={LayoutCss.verticalDivider}></div>
+        {/* Right side: order summary */}
+        <OrderSummery 
+          onContinue={handleLogin}
+          continueLabel="Continue"
+        />
       </div>
     </div>
   );

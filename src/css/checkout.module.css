@@ -1,0 +1,111 @@
+.bgfCheckout {
+  margin: 35px auto;
+  padding: 24px;
+  color: #282c3f;
+}
+
+.bgfCheckout h1 {
+  margin-bottom: 24px;
+}
+
+.bgfCheckoutSection {
+  padding: 22px;
+  margin-bottom: 22px;
+  border: 1px solid #e5e5e5;
+  border-radius: 8px;
+  margin-top: 20px;
+}
+
+.bgfCheckoutSection h2 {
+  font-size: 18px;
+  margin: 0 0 18px;
+}
+.bgfPaymentOption {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  margin-bottom: 12px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.bgfPaymentOption:has(input:checked) {
+  border-color: #282c3f;
+  background: #f8f8fa;
+}
+
+.bgfPaymentOption input {
+  accent-color: #282c3f;
+}
+
+.bgfPaymentOption span {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.bgfPaymentOption small {
+  color: #777;
+}
+
+.bgfPlaceOrderBtn {
+  width: 100%;
+  padding: 15px;
+  border: 0;
+  border-radius: 5px;
+  background: var(--primary-btn-color);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.bgfCheckout form {
+  display: flex;
+  gap: 20px;
+}
+.bgfPlaceOrderBtn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.bgfCheckoutError {
+  color: #c62828;
+  margin-bottom: 14px;
+}
+.addressDrawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 400px;
+  max-width: 100%;
+  height: 100vh;
+  background: white;
+  padding: 24px;
+  box-sizing: border-box;
+  box-shadow: -2px 0 10px #0002;
+  z-index: 1000;
+  overflow-y: auto;
+
+  transform: translateX(100%);
+  transition: transform 0.3s ease-in-out;
+}
+
+.open {
+  transform: translateX(0);
+}
+
+@media (max-width: 600px) {
+  .bgfCheckout {
+    padding: 16px;
+  }
+
+  .bgfAddressGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .bgfAddressGrid textarea {
+    grid-column: auto;
+  }
+}

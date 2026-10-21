@@ -1,3 +1,6 @@
+body {
+    background-color: none;
+}
 .cartContentLayout {
     width: 840px;
     max-width: 840px;
@@ -8,6 +11,7 @@
     justify-content: space-between;
     margin-top: 20px;
     gap: 20px;
+    margin-bottom: 100px;
 }
 .cartItemsList {
     width: 70%; 
@@ -54,11 +58,6 @@
 .variantGroup label {
     font-size: 0.9rem;
 }
-.divider {
-    width: 1px;
-    background-color: rgb(206, 206, 222) !important;
-    flex-shrink: 0;
-}
 .itemQuantityControls {
     display: flex;
     gap: 10px;
@@ -71,8 +70,4 @@
     display: flex;
     gap: 10px;
     flex-direction: column;
-}
-.btnCheckout {
-    background-color: #f7eded;
-    padding: 8px;;
 }

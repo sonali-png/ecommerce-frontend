@@ -2,7 +2,7 @@ import { Navigate, Outlet, useLocation } from "react-router-dom";
 
 export default function ProtectedRoute() {
 
-  const token = localStorage.getItem("adminAccessToken");
+  const token = localStorage.getItem("userAccessToken");
   const location = useLocation();
 
   if (!token) {

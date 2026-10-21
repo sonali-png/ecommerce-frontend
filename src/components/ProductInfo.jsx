@@ -1,6 +1,6 @@
 import { useState, useMemo, useEffect } from "react";
 import AddToCart from "./AddToCart";
-import LayoutCss from "../css/newLayoutCopy.module.css";
+import LayoutCss from "../css/layout.module.css";
 import useCommonList from "../hooks/useCommonList";
 import { useDispatch } from "react-redux";
 import { clearGuestCart } from "../redux/cartSlice";
@@ -241,82 +241,85 @@ export default function ProductInfo({
                 { console.log("addedAttributes ", addedAttributes)}
                 {/* Attributes */}
                 <div className="variants-group">
-                    {addedAttributes.map((attr, index) => {
-                        const attributeName = attributeNameMap[ attr.attributeId ];
-                        const isColor = attributeName ?.toLowerCase() ==="color";
-                        return (
-                            <div className={ LayoutCss.attributeGroup } key={attr.attributeId}>
-                                {/* Attribute name */}
-                                <div className={ LayoutCss.attributeName } >
-                                    Select {attributeName}
-                                </div>
-                                {/* Attribute values */}
-                                <div className={ LayoutCss.attributeValuesGroup }>
-                                    {attr.values.map(value => {
-                                    const isSelected = selectedAttributesByUser.some(
-                                        item => item.attributeId === attr.attributeId && item.value === value
-                                    );
-                                    if (isColor) {
-                                        const colorData = colorMap[value];
-                                        if (!colorData) {
-                                            return null;
+                    {
+                        addedAttributes.map((attr) => {
+                            const attributeName = attributeNameMap[ attr.attributeId ];
+                            const isColor = attributeName ?.toLowerCase() ==="color";
+                            return (
+                                <div className={ LayoutCss.attributeGroup } key={attr.attributeId}>
+                                    {/* Attribute name */}
+                                    <div className={ LayoutCss.attributeName } >
+                                        Select {attributeName}
+                                    </div>
+                                    {/* Attribute values */}
+                                    <div className={ LayoutCss.attributeValuesGroup }>
+                                        {attr.values.map(value => {
+                                        const isSelected = selectedAttributesByUser.some(
+                                            item => item.attributeId === attr.attributeId && item.value === value
+                                        );
+                                        if (isColor) {
+                                            const colorData = colorMap[value];
+                                            if (!colorData) {
+                                                return null;
+                                            }
+                                            return (
+                                                <div
+                                                    key={value}
+                                                    className={`${LayoutCss.attributeValue} ${
+                                                    selectedColor === value
+                                                        ? LayoutCss.active
+                                                        : ""
+                                                    }`}
+                                                    style={{
+                                                    backgroundColor: colorData.hex,
+                                                    }}
+                                                    onClick={
+                                                    () => { 
+                                                        handleColor(value),
+                                                        handleVariant(attr.attributeId, value)
+                                                    }
+                                                    }
+                                                >
+                                                    <div className={LayoutCss.colorCircle}></div>
+                                                </div>
+                                            );
                                         }
                                         return (
                                             <div
                                                 key={value}
-                                                className={`${LayoutCss.attributeValue} ${
-                                                selectedColor === value
-                                                    ? LayoutCss.active
-                                                    : ""
-                                                }`}
-                                                style={{
-                                                backgroundColor: colorData.hex,
-                                                }}
-                                                onClick={
-                                                () => { 
-                                                    handleColor(value),
-                                                    handleVariant(attr.attributeId, value)
-                                                }
+                                                className={`${LayoutCss.attributeValue} ${ isSelected ? LayoutCss.active : ""}`}
+                                                onClick={() => {
+                                                        handleVariant(  attr.attributeId, value)
+                                                    }
                                                 }
                                             >
-                                                <div className={LayoutCss.colorCircle}></div>
+                                                {value}
                                             </div>
                                         );
-                                    }
-                                    return (
-                                        <div
-                                            key={value}
-                                            className={`${LayoutCss.attributeValue} ${ isSelected ? LayoutCss.active : ""}`}
-                                            onClick={() => {
-                                                    handleVariant(  attr.attributeId, value)
-                                                }
-                                            }
-                                        >
-                                            {value}
-                                        </div>
-                                    );
-                                })}
-                            </div>
-                        </div>
-                    );
-                })}
-            </div>
-            {/* Buttons */}
-            <div className={LayoutCss.pdBtnGroup}>
-                <AddToCart
-                    productId={product?._id}
-                    color={selectedColor}
-                    selectedVariants={selectedAttributesByUser}
-                    productVariants={productVariants}
-                    sku={sku}
-                />
-                <div className={`${LayoutCss.wishlistBtn}${LayoutCss.dtlBtn}`} >
-                    <button>
-                        SAVE TO WISHLIST
-                    </button>
+                                    })}
+                                    </div>
+                                </div>
+                            );
+                        })
+                    }
+                </div>
+                {/* Buttons */}
+                <div className={LayoutCss.pdBtnGroup}>
+                    <AddToCart
+                        productId={product?._id}
+                        color={selectedColor}
+                        selectedVariants={selectedAttributesByUser}
+                        productVariants={productVariants}
+                        sku={sku}
+                        priceValue={priceValue}
+                    />
+                    <div className={`${LayoutCss.wishlistBtn}${LayoutCss.dtlBtn}`} >
+                        <button>
+                            SAVE TO WISHLIST
+                        </button>
+                    </div>
                 </div>
             </div>
         </div>
-    </div>
     );
 }

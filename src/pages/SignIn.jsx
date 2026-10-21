@@ -7,7 +7,6 @@ import useCompleteAuthentication from "../hooks/useCompleteAuthentication";
 import bannerImg from "../images/bagifyLoginBanner.png";
 
 export default function SignIn() {
-  const [userId, setUserId] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
 
@@ -24,9 +23,8 @@ export default function SignIn() {
 
     try {
       const { data } = await userApi.post(
-        "/login",
+        "/auth/login",
         {
-          userId: userId.trim(),
           email: email.trim(),
           password,
         },
@@ -64,21 +62,6 @@ export default function SignIn() {
 
           <form onSubmit={handleLogin}>
             <div className={LoginStyle.inputGroup}>
-              <input
-                id="userId"
-                type="text"
-                value={userId}
-                onChange={(e) => {
-                  setUserId(e.target.value);
-                  setError("");
-                }}
-                placeholder="Enter your user ID"
-                autoComplete="username"
-              />
-            </div>
-
-            <div className={LoginStyle.inputGroup}>
-
               <input
                 id="email"
                 type="email"

@@ -3,6 +3,7 @@ import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 
 import ProtectedRoute from "./components/ProtectedRoute.jsx";
 import AdminProtectedRoute from "./components/Admin/AdminProtectedRoute.jsx";
+import Loader from "./components/Loader.jsx";
 
 import "./App.css";
 
@@ -17,6 +18,7 @@ const Login = lazy(() => import("./pages/Login.jsx"));
 const Products = lazy(() => import("./pages/Products.jsx"));
 const Cart = lazy(() => import("./pages/Cart.jsx"));
 const Wishlist = lazy(() => import("./pages/Wishlist.jsx"));
+const Address = lazy(() => import("./pages/Address.jsx"));
 
 const Profile = lazy(() => import("./components/Profile.jsx"));
 const Orders = lazy(() => import("./components/Orders.jsx"));
@@ -74,14 +76,6 @@ const UsersList = lazy(() =>
   import("./pages/Admin/Users/List.jsx")
 );
 
-function Loader() {
-  return (
-    <div className="page-loader">
-      Loading...
-    </div>
-  );
-}
-
 function App() {
   return (
     <Router>
@@ -112,11 +106,8 @@ function App() {
           <Route element={<ProtectedRoute />}>
             <Route element={<Layout />}>
               <Route path="/cart" element={<Cart />} />
-            </Route>
-
-            {/*Checkout page */}
-            <Route element={<Layout />}>
-              <Route path="/Checkout" element={<Checkout />} />
+              <Route path="/address" element={<Address />} />
+              <Route path="/checkout" element={<Checkout />} />
             </Route>
 
             <Route path="/account" element={<AccountLayout />}>

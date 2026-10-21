@@ -6,7 +6,7 @@ import useCommonList from "../hooks/useCommonList";
 import ProductImageGallery from "../components/ProductImageGallery";
 import ProductInfo from "../components/ProductInfo";
 
-import LayoutCss from "../css/newLayoutCopy.module.css";
+import LayoutCss from "../css/layout.module.css";
 
 export default function ProductDetail() {
   const { productCode } = useParams();
@@ -51,34 +51,27 @@ export default function ProductDetail() {
   
   return (
     <>
-      <div className={LayoutCss.bgfWrapper}>
-        <div className={LayoutCss.container}>
-          
-          <div>
-            <ul className={LayoutCss.breadcrumbUl}>
-              {breadCrumbPath.length > 0 &&
-                breadCrumbPath.map((d, index) => (
-                  <li key={index}>
-                    <Link to="/">{d}</Link> /
-                  </li>
-                ))}
-            </ul>
-          </div>
-          <div className={LayoutCss.spDetailWrapper}>
-            <ProductImageGallery 
-              productImages={colorImages}
-              selectedColor={selectedColor}
-            />
+      <div className={LayoutCss.productDetailLayout}>
+        <ul className={LayoutCss.breadcrumbUl}>
+          {breadCrumbPath.length > 0 &&
+            breadCrumbPath.map((d, index) => (
+              <li key={index}>
+                <Link to="/">{d}</Link> /
+              </li>
+            ))}
+        </ul>
+      <div className={LayoutCss.bgfDetailWrapper}>
+        <ProductImageGallery 
+          productImages={colorImages}
+          selectedColor={selectedColor}
+        />
 
-            <ProductInfo
-              product={productDetailData}
-              selectedColor={selectedColor}
-              setSelectedColor={setSelectedColor}
-            />
-          </div>
-
-        </div>
+        <ProductInfo
+          product={productDetailData}
+          selectedColor={selectedColor}
+          setSelectedColor={setSelectedColor}
+        />
       </div>
-    </>
-  );
-}
+    </div>
+  </>
+)}

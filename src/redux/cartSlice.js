@@ -1,5 +1,4 @@
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
-import axios from 'axios';
 import userApi from '../api/userApi';
 
 // Thunks for Authenticated Database Actions
@@ -24,7 +23,7 @@ export const updateCartQuantityServer = createAsyncThunk('cart/updateCartQuantit
 });
 
 export const removeFromUserCartServer = createAsyncThunk( "cart/removeFromUserCartServer", async ({ userId, productId }) => {
-  const response = await userApi.post(`/cart/${userId}/remove`, { productId,});
+  const response = await userApi.post(`/cart/${userId}/remove`, { productId});
   return response.data.items;
 });
 const initialState = {
@@ -77,6 +76,7 @@ const cartSlice = createSlice({
       })
       .addCase(updateCartQuantityServer.fulfilled, (state, action) => {
         state.items = action.payload;
+        localStorage.setItem("bagify_cart_updated", Date.now().toString());
       })
       // Handle login merging mechanics
       .addCase(mergeGuestCartServer.fulfilled, (state, action) => {
@@ -89,5 +89,10 @@ const cartSlice = createSlice({
   }
 });
 
-export const { addToGuestCart, clearGuestCart, removeFromGuestCart, updateGuestQuantity } = cartSlice.actions;
+export const { 
+  addToGuestCart, 
+  clearGuestCart, 
+  removeFromGuestCart, 
+  updateGuestQuantity
+} = cartSlice.actions;
 export default cartSlice.reducer;

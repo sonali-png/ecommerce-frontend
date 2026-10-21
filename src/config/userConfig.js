@@ -14,10 +14,6 @@ export const userConfig = {
             }
         },
         {
-            header:"UserID",
-            field:"userId"
-        },
-        {
             header:"Email",
             field:"email"
         },

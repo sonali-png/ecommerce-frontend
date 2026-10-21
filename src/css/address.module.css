@@ -1,0 +1,296 @@
+.addressContentLayout {
+  width: 840px;
+  max-width: 100%;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+.addressContentWrapper {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 20px;
+  gap: 20px;
+  margin-bottom: 100px;
+  
+}
+
+.addressList {
+  width: 70%;
+}
+.AddressHeading {
+  text-transform: uppercase;
+}
+/* Saved address grid */
+.bgfAddressGrid {
+  display: grid;
+  gap: 15px;
+}
+
+/* Individual address card */
+.addressCard {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 16px;
+  border: 1px solid #d6d6d6;
+  border-radius: 6px;
+  cursor: pointer;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+  margin-bottom: 15px;
+}
+
+.addressCard input[type="radio"] {
+  width: auto;
+  margin: 0;
+  accent-color: var(--primary-btn-color);
+}
+
+.selectedAddress {
+  border-color: var(--secondary-font-color);
+  background-color: #fffafa;
+}
+
+.addressName {
+  font-weight: 600;
+  font-size: 1.4rem;
+}
+
+.addressDetails {
+  color: #555;
+  font-size: 1.2rem;
+  line-height: 1.7;
+  margin-left: 30px;
+}
+
+/* Empty address box */
+.addressEmptyBox {
+  padding: 24px 16px;
+  margin: 16px 0;
+  text-align: center;
+  border: 1px dashed #c8c8c8;
+  border-radius: 6px;
+  background-color: #fafafa;
+  color: #555;
+}
+
+.addressEmptyBox p {
+  margin: 5px 0;
+}
+/* Dark background behind drawer */
+.addressBackdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  background: rgba(0, 0, 0, 0.45);
+}
+
+/* Drawer: hidden outside the right edge */
+.addressDrawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  z-index: 1000;
+  width: 480px;
+  max-width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  box-shadow: -5px 0 20px rgba(0, 0, 0, 0.15);
+  transform: translateX(100%);
+  visibility: hidden;
+  pointer-events: none;
+  transition: transform 0.35s ease, visibility 0s linear 0.35s;
+}
+
+/* Slide from right to left */
+.addressDrawer.open {
+  transform: translateX(0);
+  visibility: visible;
+  pointer-events: auto;
+  transition: transform 0.35s ease, visibility 0s;
+}
+
+/* Drawer heading */
+.bgfAddressDrawerHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px 22px;
+  border-bottom: 1px solid #e5e5e5;
+  flex-shrink: 0;
+}
+
+.bgfAddressDrawerHeader h2 {
+  margin: 0;
+  font-size: 19px;
+}
+
+/* Scroll the form if it is long */
+.addressDrawerBody {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 22px;
+}
+
+/* Form fields inside the drawer */
+
+.bgfAddressGrid input:not([type="radio"]),
+.bgfAddressGrid select {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 12px;
+  border: none;
+  border-bottom: 1px solid #d6d6d6;
+  outline: none;
+  font: inherit;
+  font-size: 1.2rem;
+  color: var(--secondary-font-color);
+}
+.bgfAddressGrid input:focus, .bgfAddressGrid select:focus {
+  font-size: 1rem;
+}
+.formError input {
+  transition: transform 0.35s ease, visibility 0s;
+}
+.addressTextarea {
+  width: 100%;
+  min-height: 90px;
+  padding: 12px;
+  font-size: 14px;
+  font-family: inherit;
+  border: none;
+  border-bottom: 1px solid #ccc;
+  outline: none;
+  resize: none;
+  scrollbar-width: thin;
+  scrollbar-color: #aaa #f5f5f5;
+}
+.bgfAddressGrid input {
+  transition: transform 0.35s ease, visibility 0s;
+}
+input:focus::placeholder {
+  color: var(--hinput-font-color);
+}
+.addressFormActions {
+  display: flex;
+  gap: 12px;
+  margin-top: 20px;
+}
+.addressFormActions button {
+  padding: 10px 18px;
+  border: 1px solid var(--primary-btn-color);
+  border-radius: 4px;
+  background: var(--primary-btn-color);
+  color: #fff;
+  cursor: pointer;
+}
+
+.addressFormActions button + button {
+  background: #fff;
+  color: #333;
+  border-color: #ccc;
+}
+.inputError {
+  outline: none;
+  border-bottom-color: #dc3545 !important;
+}
+
+.addressError {
+  color: #dc3545;
+  font-size: 13px;
+}
+.CityStateGroup {
+  display: flex;
+  justify-content: space-between;
+}
+.CityStateGroup .stateInput {
+  margin-left: 10px;
+}
+.CityStateGroup .state .addressError {
+  margin-left: 10px;
+}
+.addressTypeGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 16px 0;
+}
+
+.addressTypeOptions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.addressTypeOptions label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border: 1px solid #ddd;
+  border-radius: 20px;
+  cursor: pointer;
+}
+.addressHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  text-align: center;
+  margin-bottom: 20px;
+}
+.addressCardHeader {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+}
+.btnNext {
+  border-radius: 4px;
+  margin-left: 30px;
+}
+/* Respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .addressDrawer,
+  .addressDrawer.open {
+    transition: none;
+  }
+}
+
+/* Mobile layout */
+@media (max-width: 600px) {
+  .addressContentLayout {
+    width: 100%;
+    padding: 0 12px;
+  }
+
+  .bgfAddressGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .addressDrawer {
+    width: 100%;
+  }
+
+  .bgfAddressDrawerHeader {
+    padding: 16px;
+  }
+
+  .addressDrawerBody {
+    padding: 16px;
+  }
+}
+@media (max-width: 480px) {
+  .bgfAddressGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .bgfAddressGrid textarea {
+    grid-column: auto;
+  }
+}

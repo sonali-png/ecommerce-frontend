@@ -12,9 +12,11 @@ body{
 }
 :root {
   --primary-color: #F5D5ED;
-  --primary-btn-color: #BC69AA;
+  --primary-btn-color: #D70096;
+  /* --primary-btn-color: #BC69AA; */
   --primary-font-color: #0d0d0d;
   --secondary-font-color: #8D909B;
+  --hinput-font-color: #D70096;
 }
 .bgf-container {
   max-width: 1400px;
