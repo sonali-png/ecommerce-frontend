@@ -1,18 +1,21 @@
 import { useState, useMemo, useEffect } from "react";
 import AddToCart from "./AddToCart";
-import LayoutCss from "../css/layout.module.css";
 import useCommonList from "../hooks/useCommonList";
 import { useDispatch } from "react-redux";
 import { clearGuestCart } from "../redux/cartSlice";
 import { createAttributeMap } from "../utils/attriuteHelper";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faHeart } from '@fortawesome/free-regular-svg-icons';
+import pDetailStyle from "../css/productDetail.module.css";
+import LayoutCss from "../css/layout.module.css";
 
 export default function ProductInfo({
     product,
     selectedColor,
     setSelectedColor
 }) {
-    
-
+    console.log("selectedColor ", selectedColor)
+    const [success, setSuccess] = useState(false);
     const dispatch = useDispatch();
     // dispatch(clearGuestCart());
     /*Variant set at backed */
@@ -34,8 +37,6 @@ export default function ProductInfo({
         variantDetails.forEach((variant) => {
             variant?.attributes?.forEach((attribute) => {
                 const existing = attributes.find(item =>item.attributeId === attribute.attributeId);
-
-                
                 if (!existing) {
                     attributes.push({
                         attributeId: attribute.attributeId,
@@ -211,26 +212,35 @@ export default function ProductInfo({
     /*Selcted variant price */
     const sku = productVariants?.sku ?? "";
     const priceValue =  productVariants?.price || 0;
+
+
+    useEffect(() => {
+        if (!success) return;
+        const timer = setTimeout(() => {
+            setSuccess(false);
+        }, 5000);
+        return () => clearTimeout(timer);
+    }, [success]);
     return (
-        <div className={LayoutCss.productInfoWrapper}>
-            <div className={LayoutCss.productInfoDetail}>
+        <div className={pDetailStyle.productInfoWrapper}>
+            <div className={pDetailStyle.productInfoDetail}>
                 {/* Brand */}
-                <div className={LayoutCss.brand}>
+                <div className={pDetailStyle.brand}>
                     {product?.brandSlug?.toUpperCase()}
                 </div>
 
                 {/* Product name */}
-                <div className={LayoutCss.title}>
+                <div className={pDetailStyle.title}>
                     {product?.name}
                 </div>
 
                 {/* Price */}
-                <div className={LayoutCss.price}>
+                <div className={pDetailStyle.price}>
                     ₹{priceValue}
                 </div>
 
                 {/* MRP / Discount */}
-                <div className={LayoutCss.mrpDiscount}>
+                <div className={pDetailStyle.mrpDiscount}>
                     <span>
                         MRP ₹{product?.actualPrice}
                     </span>
@@ -246,50 +256,50 @@ export default function ProductInfo({
                             const attributeName = attributeNameMap[ attr.attributeId ];
                             const isColor = attributeName ?.toLowerCase() ==="color";
                             return (
-                                <div className={ LayoutCss.attributeGroup } key={attr.attributeId}>
+                                <div className={ pDetailStyle.attributeGroup } key={attr.attributeId}>
                                     {/* Attribute name */}
-                                    <div className={ LayoutCss.attributeName } >
+                                    <div className={ pDetailStyle.attributeName } >
                                         Select {attributeName}
                                     </div>
                                     {/* Attribute values */}
-                                    <div className={ LayoutCss.attributeValuesGroup }>
+                                    <div className={ pDetailStyle.attributeValuesGroup }>
                                         {attr.values.map(value => {
                                         const isSelected = selectedAttributesByUser.some(
                                             item => item.attributeId === attr.attributeId && item.value === value
                                         );
+                                        
                                         if (isColor) {
+                                            
                                             const colorData = colorMap[value];
+                                            console.log("value ", value)
+                                            console.log("isColor", colorData);
                                             if (!colorData) {
                                                 return null;
                                             }
                                             return (
                                                 <div
                                                     key={value}
-                                                    className={`${LayoutCss.attributeValue} ${
+                                                    className={`${pDetailStyle.attributeValue} ${
                                                     selectedColor === value
-                                                        ? LayoutCss.active
+                                                        ? pDetailStyle.active
                                                         : ""
                                                     }`}
-                                                    style={{
-                                                    backgroundColor: colorData.hex,
-                                                    }}
-                                                    onClick={
-                                                    () => { 
+                                                    style={{ backgroundColor: colorData.hex }}
+                                                    onClick={ () => { 
                                                         handleColor(value),
                                                         handleVariant(attr.attributeId, value)
-                                                    }
-                                                    }
+                                                    }}
                                                 >
-                                                    <div className={LayoutCss.colorCircle}></div>
+                                                    <div className={pDetailStyle.colorCircle}></div>
                                                 </div>
                                             );
                                         }
                                         return (
                                             <div
                                                 key={value}
-                                                className={`${LayoutCss.attributeValue} ${ isSelected ? LayoutCss.active : ""}`}
+                                                className={`${pDetailStyle.attributeValue} ${ isSelected ? pDetailStyle.active : ""}`}
                                                 onClick={() => {
-                                                        handleVariant(  attr.attributeId, value)
+                                                        handleVariant( attr.attributeId, value )
                                                     }
                                                 }
                                             >
@@ -303,8 +313,10 @@ export default function ProductInfo({
                         })
                     }
                 </div>
+                
                 {/* Buttons */}
-                <div className={LayoutCss.pdBtnGroup}>
+                {console.log("selectedColor at 318 ", selectedColor)}
+                <div className={pDetailStyle.pdBtnGroup}>
                     <AddToCart
                         productId={product?._id}
                         color={selectedColor}
@@ -312,13 +324,25 @@ export default function ProductInfo({
                         productVariants={productVariants}
                         sku={sku}
                         priceValue={priceValue}
+                        setSuccess={setSuccess}
                     />
-                    <div className={`${LayoutCss.wishlistBtn}${LayoutCss.dtlBtn}`} >
-                        <button>
-                            SAVE TO WISHLIST
+                    <div className="wishlist" >
+                        <button className={pDetailStyle.wishlistBtn}>
+                            <FontAwesomeIcon 
+                                icon={faHeart} 
+                                style={{"background":"none", "height":"1.5rem", "width":"1.5rem"}}
+                            />
                         </button>
                     </div>
                 </div>
+                {
+                success && (
+                    <div className={LayoutCss.successPopup}>
+                        Added to bag successfully!
+                    </div>
+                )
+                }
+                
             </div>
         </div>
     );

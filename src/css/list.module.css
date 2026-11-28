@@ -1,0 +1,74 @@
+.listContentLayout {
+    width: 840px;
+    max-width: 840px;
+    margin: 0 auto;
+}
+.listContentWrapper {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 20px;
+    gap: 20px;
+    margin-bottom: 100px;
+}
+.bgfProductListContainer {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  margin-top: 20px;
+}
+.bgfProductListWrapper,
+.bgfProductListContainer {
+  width: 100%;
+}
+.bgfProductList {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+.bgfProductBox {
+  cursor: pointer;
+  margin-bottom: 10px;
+}
+.prodImgContainer {
+  width: 250px;
+  height: auto;
+}
+.listImage img {
+  width: 100%;
+  height: 350px;
+}
+.prodInfo {
+  /* margin-top: 10px; */
+  text-align: center;
+}
+.brand {
+  font-size: 1.5rem;
+  color: var(--primary-font-color);
+  font-weight: 500;
+}
+
+.mrp {
+  text-decoration: line-through;
+}
+
+.price {
+  font-weight: 600;
+  font-size: 1.2rem;
+}
+
+.discount {
+  color: var(--primary-font-color);
+}
+.title {
+  color: var(--secondary-font-color);
+  font-size: 1.2rem;
+}
+
+.priceGroup {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 60%;
+  margin: 0px auto;
+  color: var(--secondary-font-color);
+}

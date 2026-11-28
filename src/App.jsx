@@ -14,7 +14,6 @@ const Layout = lazy(() => import("./components/Layout.jsx"));
 const AccountLayout = lazy(() => import("./components/AccountLayout.jsx"));
 const AdminLayout = lazy(() => import("./components/Admin/AdminLayout.jsx"));
 const Home = lazy(() => import("./pages/Home.jsx"));
-const Login = lazy(() => import("./pages/Login.jsx"));
 const Products = lazy(() => import("./pages/Products.jsx"));
 const Cart = lazy(() => import("./pages/Cart.jsx"));
 const Wishlist = lazy(() => import("./pages/Wishlist.jsx"));
@@ -79,82 +78,76 @@ const UsersList = lazy(() =>
 function App() {
   return (
     <Router>
-      <Suspense fallback={<Loader />}>
-        <Routes>
-
-          {/* Public */}
-          <Route element={<Layout />}>
-            <Route path="/" element={<Home />} />
-            <Route path="/products" element={<Products />} />
-            {/* <Route path="/search" element={<ProductListing />} /> */}
-            <Route
-              path="/product/:productSlug/:productCode"
-              element={<ProductDetail />}
-            />
-            <Route path="/login" element={<SignIn />} />
-            <Route path="/register" element={<SignUp />} />
-          </Route>
-
+      <Routes>
+        {/* Public */}
+        <Route element={<Layout />}>
+          <Route path="/" element={<Home />} />
+          <Route path="/products/:slug" element={<Suspense fallback={<Loader />}><Products /></Suspense>} />
+          {/* <Route path="/search" element={<ProductListing />} /> */}
+          <Route
+            path="/product/:productSlug/:productCode"
+            element={<Suspense fallback={<Loader />}><ProductDetail /></Suspense>}
+          />
+          <Route path="/login" element={<SignIn />} />
+          <Route path="/register" element={<SignUp />} />
           {/* Wishlist */}
           <Route path="/wishlist" element={<AccountLayout />}>
             <Route index element={<Wishlist />} />
           </Route>
-          
-          
+          <Route path="/cart" element={<Cart />} />
+        </Route>
 
-          {/* Protected */}
-          <Route element={<ProtectedRoute />}>
-            <Route element={<Layout />}>
-              <Route path="/cart" element={<Cart />} />
-              <Route path="/address" element={<Address />} />
-              <Route path="/checkout" element={<Checkout />} />
-            </Route>
-
-            <Route path="/account" element={<AccountLayout />}>
-              <Route index element={<Profile />} />
-              <Route path="orders" element={<Orders />} />
-            </Route>
+        {/* Protected */}
+        <Route element={<ProtectedRoute />}>
+          <Route element={<Layout />}>
+            <Route path="/address" element={<Address />} />
+            <Route path="/checkout" element={<Checkout />} />    
           </Route>
 
-
-          {/* Admin */}
-          <Route
-            path="/admin"
-            element={<AdminProtectedRoute />}
-          >
-            <Route path="/admin" element={<AdminLayout />}>
-              <Route path="dashboard" element={<Dashboard />} />
-
-              <Route path="products">
-                <Route index element={<ProductsList />} />
-                <Route path="add" element={<ProductAddEdit />} />
-                <Route path="edit/:id" element={<ProductAddEdit />} />
-              </Route>
-
-              <Route path="categories">
-                <Route index element={<CategoriesList />} />
-                <Route path="add" element={<CategoryAddEdit />} />
-                <Route path="edit/:id" element={<CategoryAddEdit />} />
-              </Route>
-
-              <Route path="attributes">
-                <Route index element={<AttributesList />} />
-                <Route path="add" element={<AttributeAddEdit />} />
-                <Route path="edit/:id" element={<AttributeAddEdit />} />
-              </Route>
-
-              <Route path="users">
-                <Route index element={<UsersList />} />
-              </Route>
-
-            </Route>
+          <Route path="/account" element={<AccountLayout />}>
+            <Route index element={<Profile />} />
+            <Route path="orders" element={<Orders />} />
           </Route>
-          {/* Admin Login */}
-          <Route path="/admin/login" element={<AdminLogin />} />
-          <Route path="*" element={<NotFound />} />
+        </Route>
 
-        </Routes>
-      </Suspense>
+
+        {/* Admin */}
+        <Route
+          path="/admin"
+          element={<AdminProtectedRoute />}
+        >
+          <Route path="/admin" element={<AdminLayout />}>
+            <Route path="dashboard" element={<Dashboard />} />
+
+            <Route path="products">
+              <Route index element={<ProductsList />} />
+              <Route path="add" element={<ProductAddEdit />} />
+              <Route path="edit/:id" element={<ProductAddEdit />} />
+            </Route>
+
+            <Route path="categories">
+              <Route index element={<CategoriesList />} />
+              <Route path="add" element={<CategoryAddEdit />} />
+              <Route path="edit/:id" element={<CategoryAddEdit />} />
+            </Route>
+
+            <Route path="attributes">
+              <Route index element={<AttributesList />} />
+              <Route path="add" element={<AttributeAddEdit />} />
+              <Route path="edit/:id" element={<AttributeAddEdit />} />
+            </Route>
+
+            <Route path="users">
+              <Route index element={<UsersList />} />
+            </Route>
+
+          </Route>
+        </Route>
+        {/* Admin Login */}
+        <Route path="/admin/login" element={<AdminLogin />} />
+        <Route path="*" element={<NotFound />} />
+
+      </Routes>
     </Router>
   );
 }

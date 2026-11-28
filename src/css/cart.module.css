@@ -30,6 +30,7 @@ body {
 }
 .productTitle {
     font-size: 1.2rem;
+    color: var(--hinput-font-color)
 }
 .price {
     font-size: 1.2rem;
@@ -70,4 +71,15 @@ body {
     display: flex;
     gap: 10px;
     flex-direction: column;
+}
+.cartBtn {
+    padding: 10px;
+    border: none;
+    background: var(--primary-btn-color);
+    border-radius: 4px;
+    color: var(--primary-color);
+    font-weight: 600;
+}
+.addToCart, .goToCart {
+    margin-right: 10px;
 }

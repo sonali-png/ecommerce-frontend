@@ -1,15 +1,8 @@
-import "../css/loader.css"
+import LoaderStyle from "../css/loader.module.css";
 export default function Loader() {
     return (
-        <div className="container">
-            <div className="loader">
-                <div className="cube-wrapper">
-                    <div className="cube"></div>
-                    <div className="cube"></div>
-                    <div className="cube"></div>
-                    <div className="cube"></div>
-                </div>
-            </div>
+        <div className={LoaderStyle.loaderOverlay}>
+            <div className={LoaderStyle.loader}></div>
         </div>
     );
 }

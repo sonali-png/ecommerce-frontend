@@ -1,6 +1,7 @@
 import UserMenus from "./UserMenus";
 import ProductSearchWidget from "./ProductSearchWidget";
 import LayoutCss from "../css/layout.module.css"; 
+import { Link } from "react-router-dom";
 
 export default function Header({fromLayout}) {
   return (
@@ -12,7 +13,7 @@ export default function Header({fromLayout}) {
 
           <nav className={LayoutCss.navMenu}>
             <ul>
-                <li><a href="#">Men</a></li>
+                <li><Link to="/men">Men dfdf</Link></li>
                 <li><a href="#">Women</a></li>
                 <li><a href="#">Kids</a></li>
                 <li><a href="#">Footwear</a></li>

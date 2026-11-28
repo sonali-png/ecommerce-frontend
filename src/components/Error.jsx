@@ -2,7 +2,8 @@ import LayoutStyle from "../css/layout.module.css";
 import { Link } from "react-router-dom";
 export default function Error({
     heading="",
-    info=""
+    info="",
+    showButton=false
 }) {
   return (
     <div className={LayoutStyle.emptyRecordsContainer}>
@@ -10,7 +11,7 @@ export default function Error({
             <div className={LayoutStyle.oopsCircle}>Oops !</div>
             <h3>{heading || ""}</h3>
             <p className={LayoutStyle.info}>{info || ""}</p>
-            <Link to="/" className={LayoutStyle.btnShopping}>Continue Shopping</Link>
+            {showButton && <Link to="/" className={LayoutStyle.btnShopping}>Continue Shopping</Link>}
         </div>
     </div>
   )

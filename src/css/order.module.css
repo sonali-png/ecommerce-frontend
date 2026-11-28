@@ -1,0 +1,37 @@
+.orderSuccess {
+    max-width: 550px;
+    margin: 80px auto;
+    padding: 35px;
+    text-align: center;
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.1);
+}
+
+.successIcon {
+    width: 65px;
+    height: 65px;
+    margin: 0 auto 20px;
+    border-radius: 50%;
+    background: #e4f7e9;
+    color: #198754;
+    font-size: 40px;
+    line-height: 65px;
+}
+
+.orderSuccess h2 {
+    color: #198754;
+    margin-bottom: 15px;
+}
+
+.orderSuccess p {
+    margin: 12px 0;
+    color: #555;
+}
+
+.orderSuccess a {
+    display: inline-block;
+    margin: 12px 8px;
+    color: #333;
+    text-decoration: none;
+}

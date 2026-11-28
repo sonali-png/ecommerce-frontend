@@ -1,5 +1,5 @@
 @import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
-
+/* http://chatgpt.com/c/6b0592d5-bac4-83ec-863f-52aac644a3b9 */
 body{
   font-family: 'Poppins', sans-serif;
 }
@@ -17,6 +17,14 @@ body{
   --primary-font-color: #0d0d0d;
   --secondary-font-color: #8D909B;
   --hinput-font-color: #D70096;
+  --filter-primary-font-color: #51545f;
+  --warning-text-color: #ff4d4f;
+}
+#root {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
 }
 .bgf-container {
   max-width: 1400px;

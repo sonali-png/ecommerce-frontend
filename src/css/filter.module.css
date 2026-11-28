@@ -1,0 +1,126 @@
+.filterContainer {
+    width: 20%;
+}
+.filterWrapper {
+    width: 100%;
+}
+.filterGroup {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+.filterBy {
+    display: flex;
+    flex-direction: column;
+}
+.filterHeading {
+    font-size: 1.5rem;
+    margin-bottom: 12px;
+    font-weight: 600;
+    color: var(--filter-primary-font-color);
+}
+.verticalMenus {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.menu {
+    width: 100%;
+}
+.menuLink {
+    width: 100%;
+    margin-bottom: 10px;
+}
+.menuLink a {
+    display: block;
+    font-size: 1.1rem;
+    color: var(--filter-primary-font-color);
+    text-decoration: none;
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+.menuLink a:hover {
+    color: var(--primary-btn-color);
+}
+.menuLink.active a {
+    color: var(--primary-btn-color);
+    font-weight: 600;
+}
+.menuLink.active a:hover {
+    color: var(--primary-btn-color);
+}
+.menuLink a svg {
+    margin-right: 6px;
+}
+.subCategoryLevel {
+    display: flex;
+    flex-direction: column;
+    padding-left: 12px;
+}
+.categoryRow {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 0;
+}
+.expandButton {
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    width: 16px;
+    padding: 0;
+    color: #555;
+}
+.expandPlaceholder {
+    width: 16px;
+    flex-shrink: 0;
+}
+.subCategoryLevel {
+    padding-left: 15px;
+}
+.subCategoryItem a {
+    text-decoration: none;
+    color: var(--primary-font-color);
+    font-size: 14px;
+}
+.subCategoryItem a:hover,
+.activeSub {
+    color: var(--hinput-font-color) !important;
+}
+.CategoryTitle {
+    font-size: 1.4rem;
+}
+.menuFilters {
+    display: flex;
+}
+.menuFilters span {
+    margin-left: 10px;
+    cursor: pointer;
+    font-size: 1.2rem;
+}
+input[type="checkbox"] {
+    cursor: pointer;
+}
+.categoryHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.categoryHeader a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.categoryHeader button {
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    font-size: 20px;
+    padding: 5px 10px;
+}
+
+.active .CategoryTitle{
+    font-weight: 600;
+    color: var(--hinput-font-color)
+}

@@ -10,11 +10,14 @@ import { useAuth } from "../context/AuthContext";
 export default function OrderSummary({
   onContinue,
   continueLabel = "Continue",
+  showButton=true
 }) {
   const { user } = useAuth();
   const dispatch = useDispatch();
 
-  const cartItems = useSelector((state) => state.cart.items);
+  const cartItems = useSelector((state) => 
+    Array.isArray(state.cart.items) ? state.cart.items : []
+  );
 
   const totalItemsCount = cartItems.reduce(
     (total, item) => total + Number(item.quantity || 0),
@@ -69,18 +72,21 @@ export default function OrderSummary({
           <span>₹{subtotalPrice.toFixed(2)}</span>
         </div>
 
-        <button
-          type="button"
-          className={LayoutCss.btnNext}
-          disabled={cartItems.length === 0}
-          onClick={onContinue}
-        >
-          {continueLabel}
-        </button>
-
-        <Link to="/" className={CartStyle.continueShoppingLink}>
-          Continue Shopping
-        </Link>
+        {showButton &&
+          <>
+            <button
+              type="button"
+              className={LayoutCss.btnNext}
+              disabled={cartItems.length === 0}
+              onClick={onContinue}
+            >
+              {continueLabel}
+            </button>
+            <Link to="/" className={CartStyle.continueShoppingLink}>
+              Continue Shopping
+            </Link>
+          </>
+        }
       </div>
     </>
   );

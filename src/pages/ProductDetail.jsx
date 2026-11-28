@@ -1,77 +1,73 @@
-import { useMemo, useState, useEffect  } from "react";
+
+import { useEffect, useState, useCallback } from "react";
 import { useParams, Link } from "react-router-dom";
-
-import useCommonList from "../hooks/useCommonList";
-
+import userApi from "../api/userApi.js";
 import ProductImageGallery from "../components/ProductImageGallery";
 import ProductInfo from "../components/ProductInfo";
-
-import LayoutCss from "../css/layout.module.css";
+import pDetailStyle from "../css/productDetail.module.css";
+import Error from "../components/Error.jsx";
+import Loader from "../components/Loader.jsx";
 
 export default function ProductDetail() {
   const { productCode } = useParams();
-
-  const whereClause = useMemo(
-    () => ({
-      "details.productCode": productCode,
-    }),
-    [productCode]
-  );
-
-  const {records:product  } = useCommonList("products", {whereClause});
-  const productDetailData = product?.[0] || [];
-  const breadCrumbPath = productDetailData.categoryId?.path || [];
+  const [loading, setLoading] = useState(true);
+  const [product, setProduct] = useState(null);
   const [selectedColor, setSelectedColor] = useState("");
 
-  const colorSlugs = (productDetailData?.colorImages || []).map(
-    item => item.color
-  );
-
-  const {records:colors  } = useCommonList("colors", {
-    limit: colorSlugs.length,
-    color: { $in: colorSlugs }
-  });
-
-  const colorImages = (productDetailData?.colorImages || []).map(item => {
-    const color = colors.find(
-        c => c.slug === item.color
-    );
-
-    return {
-        ...item,
-        hex: color?.hex || ""
-    };
-  });
+  const fetchProductDetails = useCallback(async () => {
+    setLoading(true);
+    setProduct(null);
+    setSelectedColor("");
+    try {
+      const whereClause = {"details.productCode": productCode};
+      const { data } = await userApi.get("/products", { params: { whereClause: JSON.stringify(whereClause)}});
+      const productData = data.products?.[0] || data.records?.[0] || data[0] || null;
+      setProduct(productData);
+      if (productData?.colorImages?.length > 0) {
+        setSelectedColor(productData.colorImages[0].color);
+      }
+    } catch (error) {
+      console.error("Error fetching product details:", error);
+      setProduct(null);
+    } finally {
+      setLoading(false);
+    }
+  }, [productCode]);
 
   useEffect(() => {
-    if (!selectedColor && productDetailData?.colorImages?.length > 0) {
-      setSelectedColor( productDetailData.colorImages[0].color );
-    }
-  }, [productDetailData, selectedColor]);
+    fetchProductDetails();
+  }, [fetchProductDetails]);
   
+  const breadCrumbPath = product?.categoryId?.path || [];
+  const colorImages = product?.colorImages || [];
+
   return (
     <>
-      <div className={LayoutCss.productDetailLayout}>
-        <ul className={LayoutCss.breadcrumbUl}>
-          {breadCrumbPath.length > 0 &&
-            breadCrumbPath.map((d, index) => (
+      { loading ? ( <Loader /> ) : 
+        product ? 
+        (
+        <div className={pDetailStyle.productDetailLayout}>
+          <ul className={pDetailStyle.breadcrumbUl}>
+            {breadCrumbPath.map((d, index) => (
               <li key={index}>
                 <Link to="/">{d}</Link> /
               </li>
             ))}
-        </ul>
-      <div className={LayoutCss.bgfDetailWrapper}>
-        <ProductImageGallery 
-          productImages={colorImages}
-          selectedColor={selectedColor}
-        />
+          </ul>
 
-        <ProductInfo
-          product={productDetailData}
-          selectedColor={selectedColor}
-          setSelectedColor={setSelectedColor}
-        />
-      </div>
-    </div>
-  </>
-)}
+          <div className={pDetailStyle.bgfDetailWrapper}>
+            <ProductImageGallery
+              productImages={colorImages}
+              selectedColor={selectedColor}
+            />
+            <ProductInfo
+              product={product}
+              selectedColor={selectedColor}
+              setSelectedColor={setSelectedColor}
+            />
+          </div>
+        </div>
+        ) : ( <Error info="Product not found" showButton={true}/> )}
+    </>
+  );
+}

@@ -1,0 +1,178 @@
+
+.paymentContainer {
+    background: #fff;
+    padding: 24px;
+    border: 1px solid #e5e5e5;
+    border-radius: 12px;
+    margin-bottom: 20px;
+}
+
+.paymentContainer h3 {
+    font-size: 20px;
+    margin-bottom: 20px;
+}
+
+.method {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 18px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    margin-bottom: 12px;
+    cursor: pointer;
+}
+
+.method:has(input:checked) {
+    border: 1px solid var(--primary-btn-color);
+    background: #faf7ff;
+}
+
+.method input,
+.paymentTabs input {
+    accent-color: var(--primary-btn-color);
+}
+.method p {
+    color: #777;
+    margin: 5px 0 0;
+    font-size: 14px;
+}
+.onlineBox {
+    border: 1px solid #e5dcfa;
+    border-radius: 12px;
+    padding: 16px;
+    margin-top: 16px;
+    background: #fcfbff;
+}
+.paymentTabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+.tab,
+.activeTab {
+    flex: 1;
+    padding: 12px 10px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    cursor: pointer;
+    background: white;
+    font-size: 14px;
+}
+
+.activeTab {
+    border-color: var(--primary-btn-color);
+    background: var(--primary-btn-color);
+    color: white;
+}
+
+.form {
+    padding: 10px 2px;
+}
+
+.form h4 {
+    margin: 0 0 16px;
+    font-size: 17px;
+}
+
+.form label {
+    display: block;
+    font-size: 14px;
+    margin: 12px 0 7px;
+    font-weight: 500;
+}
+
+.form input,
+.form select {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 7px;
+    outline: none;
+    background: #fff;
+}
+
+.form input:focus,
+.form select:focus {
+    border-color: var(--primary-btn-color);
+}
+
+.upiApps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin-bottom: 18px;
+}
+
+.upiApps div {
+    border: 1px solid #e4e4e4;
+    border-radius: 8px;
+    text-align: center;
+    padding: 12px 5px;
+    background: #fff;
+    font-size: 12px;
+}
+
+.hint {
+    color: #777;
+    font-size: 12px;
+}
+
+.cardLogos {
+    margin-bottom: 15px;
+    color: var(--primary-btn-color);
+    font-weight: bold;
+}
+
+.cardRow {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.walletOptions {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.walletOptions label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border: 1px solid #ddd;
+    padding: 12px;
+    border-radius: 8px;
+    margin: 0;
+    cursor: pointer;
+}
+
+.walletOptions input {
+    width: auto;
+}
+
+.secureInfo {
+    margin-top: 18px;
+    padding: 12px;
+    background: #f3efff;
+    color: var(--primary-btn-color);
+    border-radius: 8px;
+    font-size: 13px;
+}
+
+@media (max-width: 600px) {
+    .paymentTabs {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .upiApps {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .cardRow {
+        grid-template-columns: 1fr;
+    }
+}

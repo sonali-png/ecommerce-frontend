@@ -1,5 +1,5 @@
 import React from 'react'
-import LayoutCss from "../css/Layout.module.css";
+import LayoutCss from "../css/layout.module.css";
 
 export default function Footer() {
   return (

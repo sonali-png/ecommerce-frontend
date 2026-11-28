@@ -1,12 +1,13 @@
 
 import { useCallback, useRef, useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import userApi from "../api/userApi";
 import { useAuth } from "../context/AuthContext";
 import addressStyle from "../css/address.module.css";
 import AddEditAddressForm from "../components/AddEditAddressForm";
 import LayoutCss from "../css/layout.module.css";
 import OrderSummary from "../components/OrderSummery";
+import Loader from "../components/Loader";
 
 const initialAddress = {
   fullName: "",
@@ -29,6 +30,7 @@ export default function Address() {
   const [addressLoading, setAddressLoading] = useState(true);
   const [error, setError] = useState("");
   const resetErrorsRef = useRef(null);
+  const navigate = useNavigate();
 
   const registerResetErrors = useCallback((resetErrors) => {
     resetErrorsRef.current = resetErrors;
@@ -55,10 +57,12 @@ export default function Address() {
         const selectedAddress = defaultAddress || list[0];
         if (selectedAddress) {
           setSelectedAddressId(selectedAddress._id);
+          localStorage.setItem("selectedAddress", JSON.stringify(selectedAddress, null, 2));
           setUseNewAddress(false);
         } else {
           setSelectedAddressId("");
           setUseNewAddress(true);
+          localStorage.removeItem("selectedAddress");
         }
       } catch (err) {
         if (!cancelled) {
@@ -90,8 +94,24 @@ export default function Address() {
 
   };
   const handleToPayment = () => {
-    
-  }
+    if (!user?.id) {
+      navigate("/login", {
+        state: { from: { pathname: "/address" } }
+      });
+      return;
+    }
+    const selectedAddress = addresses.find(
+      (item) => item._id === selectedAddressId
+    );
+    if (!selectedAddress || useNewAddress) {
+      setError("Please select a delivery address.");
+      return;
+    }
+    localStorage.setItem("selectedAddress", JSON.stringify(selectedAddress));
+    navigate("/checkout", {
+      state: { selectedAddress }
+    });
+  };
   
   const onSave = async (formAddress, editingAddress) => {
     try {
@@ -114,11 +134,7 @@ export default function Address() {
         response = await userApi.post("/address/", payload);
       }
       console.log("Response ", response);
-      // Use the returned address list if your API provides it.
-      // Otherwise, fetch the addresses again.
-      const { data } = await userApi.post("/address/", {
-        userId: user.id,
-      });
+      const { data } = await userApi.post("/address/", { userId: user.id });
 
       const list = Array.isArray(data) ? data : data.addresses || data.data || [];
 
@@ -159,11 +175,7 @@ export default function Address() {
             </div>
           )}
 
-          {addressLoading ? (
-            <div className={addressStyle.addressEmptyBox}>
-              Loading saved addresses...
-            </div>
-          ) : addresses.length === 0 ? (
+          {addressLoading ? <Loader /> : addresses.length === 0 ? (
             <div className={addressStyle.addressEmptyBox}>
               <p>No saved addresses found.</p>
               <p>Add a delivery address to continue.</p>
@@ -192,6 +204,7 @@ export default function Address() {
                         setSelectedAddressId(item._id);
                         setUseNewAddress(false);
                         setError("");
+                        localStorage.setItem("selectedAddress",JSON.stringify(item));
                       }}
                     />
 
@@ -213,12 +226,7 @@ export default function Address() {
                     {item.city}, {item.state} - {item.pincode}
                     <br />
                     Phone: {item.phone}
-                  </small>
-
-                  <Link to="/payment" className={ `${LayoutCss.btnNext} ${addressStyle.btnNext}`}>
-                    Continue to Payment
-                  </Link>
-                  
+                  </small>                    
                 </label>
               ))}
             </section>
